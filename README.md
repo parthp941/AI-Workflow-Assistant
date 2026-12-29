@@ -1,4 +1,4 @@
-# My Workflow Assistant
+# AI-Powered Personal Workflow Assistant
 
 A web app that keeps my tasks and class notes in one place, with an AI assistant that can manage the tasks and answer questions from the notes.
 
@@ -14,12 +14,18 @@ A web app that keeps my tasks and class notes in one place, with an AI assistant
 
 ## How it works
 
-```
-React page → Flask API → PostgreSQL (tasks and notes)
-                 ↓
-         LangChain agent + Gemini
-                 ↓
-         Chroma (search notes by meaning)
+```mermaid
+flowchart TD
+    React[React frontend] <--> Flask[Flask REST API]
+    Flask <--> Agent[LangChain agent]
+    Flask <-->|tasks and notes| Postgres[(PostgreSQL)]
+    Flask -->|copy of each note| Chroma[(Chroma vector database)]
+    Flask <-->|reads uploads| Gemini[Gemini LLM]
+    Agent <--> Gemini
+    Agent --> Tools[Task tools]
+    Agent --> Search[Note search]
+    Tools <--> Postgres
+    Search <--> Chroma
 ```
 
 The React page talks to Flask through a REST API: 10 endpoints to create, read, update and delete tasks and notes, plus one for the chat and one for uploads.
@@ -29,9 +35,23 @@ The app keeps its data in two places:
 - **PostgreSQL** has every task and the full text of every note. The page loads from here.
 - **Chroma** has a copy of the notes, split into chunks and stored as embeddings. The assistant searches here, so it can find a note by meaning even if you use different words.
 
-When a note is added, edited or deleted, both are updated. When you ask about your notes, the agent finds the 3 closest chunks in Chroma and answers from them. If the notes don't cover it, it is told to say so.
+When a note is added, edited or deleted, both are updated.
 
-The agent has five tools: create, get, update and delete tasks, and search notes. It is told to ask before deleting anything.
+## AI features
+
+- **AI agent:** picks from five tools, four to create, get, update and delete tasks, and one to search notes
+- **Retrieval-augmented generation (RAG):** finds the three most relevant note chunks and answers from them, and is told to say so when the notes don't cover it
+- **Semantic search:** uses Hugging Face embeddings to find notes by meaning instead of exact words
+- **Document reading:** turns uploaded pictures and PDFs into text, which you check before saving
+- **Safety:** the agent is told to ask before deleting a task
+
+### Things you can ask it
+
+- "Add finish Calc 3 homework for tomorrow at 5pm"
+- "What do I have due this week?"
+- "Move my Calc homework to Friday"
+- "What do my notes say about hash tables?"
+- "Find my notes on dynamic programming and teach it to me step by step"
 
 ## Built with
 
