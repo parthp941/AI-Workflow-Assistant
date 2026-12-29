@@ -22,7 +22,14 @@ React page → Flask API → PostgreSQL (tasks and notes)
          Chroma (search notes by meaning)
 ```
 
-Notes are saved in PostgreSQL, then split into chunks, turned into embeddings and copied into Chroma. When you ask about your notes, the agent searches Chroma for the 3 closest chunks and answers from them. If the notes don't cover it, it is told to say so.
+The React page talks to Flask through a REST API: 10 endpoints to create, read, update and delete tasks and notes, plus one for the chat and one for uploads.
+
+The app keeps its data in two places:
+
+- **PostgreSQL** has every task and the full text of every note. The page loads from here.
+- **Chroma** has a copy of the notes, split into chunks and stored as embeddings. The assistant searches here, so it can find a note by meaning even if you use different words.
+
+When a note is added, edited or deleted, both are updated. When you ask about your notes, the agent finds the 3 closest chunks in Chroma and answers from them. If the notes don't cover it, it is told to say so.
 
 The agent has five tools: create, get, update and delete tasks, and search notes. It is told to ask before deleting anything.
 
@@ -56,15 +63,3 @@ cd frontend
 npm install
 npm run dev               # runs on http://localhost:5173
 ```
-
-## API
-
-| Method | Route | What it does |
-|---|---|---|
-| GET, POST | `/tasks` | Get all tasks, add one |
-| GET, PATCH, DELETE | `/tasks/<id>` | Get, edit or delete one task |
-| GET, POST | `/notes` | Get all notes, add one |
-| GET, PATCH, DELETE | `/notes/<id>` | Get, edit or delete one note |
-| POST | `/chat` | Send the chat to the assistant |
-| POST | `/read-files` | Turn pictures and PDFs into text |
-| GET | `/health` | Check that the backend is running |
