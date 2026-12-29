@@ -1,0 +1,14 @@
+# secrets
+.env
+
+# python
+venv/
+.venv/
+__pycache__/
+
+# saved note embeddings
+chroma_db/
+
+# editor and mac files
+.vscode/
+.DS_Store

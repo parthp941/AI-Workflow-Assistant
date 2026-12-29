@@ -1,0 +1,565 @@
+:root {
+  --bg: #191919;
+  --panel: #202020;
+  --field: #262626;
+  --text: #e3e3e1;
+  --muted: #9b9b98;
+  --line: #2f2f2f;
+  --blue: #2383e2;
+  --blue-dark: #1a6fc4;
+
+  color-scheme: dark;
+  font-family: Figtree, system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* Page layout */
+.page {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 64px 40px 80px;
+}
+
+.top {
+  margin-bottom: 44px;
+}
+
+.logo {
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 22px;
+  color: #d9d9d7;
+}
+
+h1 {
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+  align-items: start;
+}
+
+.column {
+  display: grid;
+  gap: 56px;
+  min-width: 0;
+}
+
+.chat {
+  position: sticky;
+  top: 24px;
+  min-height: 440px;
+  padding: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+.list + .empty {
+  padding: 14px 8px;
+}
+
+.line {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Form */
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.task-form,
+.note-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px 220px auto;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 8px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.note-form {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 160px;
+}
+
+.task-form.editing,
+.note-form.editing {
+  background: #1b2733;
+  border-color: var(--blue);
+}
+
+.task-form input,
+.task-form select,
+.note-form input,
+.note-form select,
+.note-form textarea {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+}
+
+.note-form textarea {
+  grid-column: 1 / -1;
+  height: auto;
+  min-height: 104px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.note-form .main-button {
+  grid-column: -2 / -1;
+}
+
+.upload {
+  position: relative;
+  grid-column: 1 / -2;
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  color: var(--text);
+  border: 1px dashed #555555;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.upload:hover,
+.upload:focus-within {
+  border-color: var(--blue);
+}
+
+.upload.busy {
+  color: var(--muted);
+  cursor: default;
+}
+
+/* hides the plain file picker, the label is the button */
+.note-form .upload input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.task-form input::placeholder,
+.note-form ::placeholder {
+  color: var(--muted);
+}
+
+.main-button {
+  height: 38px;
+  padding: 0 18px;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--blue-dark);
+  border: 0;
+  border-radius: 6px;
+}
+
+.main-button:hover {
+  background: #1762ae;
+}
+
+/* Table */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 104px 128px 178px 116px;
+  gap: 12px;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.headings {
+  min-height: 38px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+li.row:hover {
+  background: #1f1f1f;
+}
+
+.row input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* A checked task gets crossed out */
+.row:has(input:checked) .name {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.due {
+  font-size: 14px;
+}
+
+.status,
+.tag {
+  display: inline-block;
+  padding: 1px 9px;
+  font-size: 14px;
+  white-space: nowrap;
+  color: #d6d6d4;
+  background: #373737;
+}
+
+.status {
+  border-radius: 99px;
+}
+
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #9b9b98;
+}
+
+.status.done {
+  color: #d3ecdd;
+  background: #2b4a3a;
+}
+
+.status.done::before {
+  background: #52a577;
+}
+
+.tag {
+  border-radius: 4px;
+}
+
+.tag::first-letter {
+  text-transform: uppercase;
+}
+
+.tag[data-category="coursework"] {
+  color: #d5e6f7;
+  background: #28456c;
+}
+
+.tag[data-category="coding project"] {
+  color: #d3ecdd;
+  background: #2b593f;
+}
+
+.tag[data-category="job application"] {
+  color: #faebd0;
+  background: #7a5722;
+}
+
+.tag[data-category="personal"] {
+  color: #f7dcdb;
+  background: #6e3630;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.small-button {
+  padding: 4px 8px;
+  font-size: 14px;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: 5px;
+}
+
+.small-button:hover {
+  color: var(--text);
+  background: #333333;
+}
+
+.small-button.delete:hover {
+  color: #ff9c94;
+  background: #3d2422;
+}
+
+.total {
+  padding: 10px 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.total b {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Notes */
+.notes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.notes li:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.notes li:hover {
+  background: #1f1f1f;
+}
+
+.notes details {
+  flex: 1;
+  min-width: 0;
+}
+
+.notes summary {
+  padding: 4px 0;
+  cursor: pointer;
+}
+
+.notes summary::marker {
+  color: var(--muted);
+}
+
+.notes .name {
+  margin: 0 10px 0 4px;
+}
+
+.topic {
+  margin-right: 10px;
+  color: var(--muted);
+}
+
+.content {
+  padding: 8px 0 8px 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Chat */
+.chat {
+  display: flex;
+  flex-direction: column;
+  height: clamp(400px, calc(100vh - 255px), 640px);
+}
+
+/* Keeps the newest message in view */
+.chat-scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  min-height: 0;
+  margin-bottom: 14px;
+  overflow-y: auto;
+}
+
+.chat-scroll > .empty {
+  margin-bottom: auto;
+}
+
+.messages {
+  display: grid;
+  gap: 14px;
+  margin: 0 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.message.user {
+  justify-self: end;
+  max-width: 88%;
+  padding: 7px 12px;
+  background: #333333;
+  border-radius: 12px;
+}
+
+.message.waiting {
+  color: var(--muted);
+}
+
+.chat-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.chat-form input {
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+}
+
+.chat-form input::placeholder {
+  color: var(--muted);
+}
+
+.chat-form .main-button {
+  padding: 0 14px;
+}
+
+.main-button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.chat-size {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+}
+
+/* Full screen chat */
+.chat.big {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  height: auto;
+  padding: 24px max(20px, calc(50vw - 380px));
+  border: 0;
+  border-radius: 0;
+}
+
+/* Smaller screens */
+@media (max-width: 1080px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .chat {
+    position: relative;
+    top: 0;
+    height: 480px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  .page {
+    padding: 36px 16px 56px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .task-form {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .note-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .note-form .main-button,
+  .upload,
+  .task-form .wide,
+  .task-form .main-button {
+    grid-column: 1 / -1;
+  }
+
+  .headings {
+    display: none;
+  }
+
+  li.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    padding: 12px 4px;
+  }
+
+  li.row > span:empty {
+    display: none;
+  }
+
+  .name {
+    flex: 1 1 calc(100% - 40px);
+  }
+
+  .actions {
+    margin-left: auto;
+  }
+}
