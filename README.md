@@ -16,16 +16,12 @@ A web app that keeps my tasks and class notes in one place, with an AI assistant
 
 ```mermaid
 flowchart TD
-    React[React frontend] <--> Flask[Flask REST API]
-    Flask <--> Agent[LangChain agent]
-    Flask <-->|tasks and notes| Postgres[(PostgreSQL)]
-    Flask -->|copy of each note| Chroma[(Chroma vector database)]
-    Flask <-->|reads uploads| Gemini[Gemini LLM]
-    Agent <--> Gemini
-    Agent --> Tools[Task tools]
-    Agent --> Search[Note search]
-    Tools <--> Postgres
-    Search <--> Chroma
+    Page["<b>Web page</b><br/>React"] <--> Backend["<b>Backend</b><br/>Flask"]
+    Backend -->|saves notes for search| Search[("<b>Note search</b><br/>Chroma")]
+    Backend <--> AI["<b>AI assistant</b><br/>LangChain + Gemini"]
+    Backend <--> Data[("<b>Tasks and notes</b><br/>PostgreSQL")]
+    AI <-->|searches notes| Search
+    AI <-->|manages tasks| Data
 ```
 
 The React page talks to Flask through a REST API: 10 endpoints to create, read, update and delete tasks and notes, plus one for the chat and one for uploads.
