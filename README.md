@@ -8,11 +8,11 @@ A web app that keeps my tasks and class notes in one place, with an AI assistant
 
 - Add, edit, check off and delete tasks with categories and due dates
 - See tasks in Overdue, Today, Upcoming and Completed tabs
-- Track total, completed, pending and overdue tasks at a glance
+- Track total, completed, pending and overdue tasks 
 - Save notes by subject and topic
 - Upload pictures or PDFs of notes and turn them into text
 - Chat with an assistant that can create, find, update and delete tasks
-- Ask about your notes in your own words, and have the assistant teach you the topic
+- Ask about your notes in your own words and have the assistant teach you the topic
 
 ## How it works
 
@@ -40,8 +40,8 @@ When a note is added, edited or deleted, both are updated.
 - **AI agent:** picks from five tools, four to create, get, update and delete tasks, and one to search notes
 - **Retrieval-augmented generation (RAG):** finds the three most relevant note chunks and answers from them, and is told to say so when the notes don't cover it
 - **Semantic search:** uses Hugging Face embeddings to find notes by meaning instead of exact words
-- **Document reading:** turns uploaded pictures and PDFs into text, which you check before saving
-- **Safety:** the agent is told to ask before deleting a task
+- **Document reading:** turns uploaded pictures and PDFs into text which you check before saving
+
 
 ### Things you can ask it
 
