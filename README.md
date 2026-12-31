@@ -7,6 +7,8 @@ A web app that keeps my tasks and class notes in one place, with an AI assistant
 ## What it does
 
 - Add, edit, check off and delete tasks with categories and due dates
+- See tasks in Overdue, Today, Upcoming and Completed tabs
+- Track total, completed, pending and overdue tasks at a glance
 - Save notes by subject and topic
 - Upload pictures or PDFs of notes and turn them into text
 - Chat with an assistant that can create, find, update and delete tasks

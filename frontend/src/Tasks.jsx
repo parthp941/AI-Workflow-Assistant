@@ -8,6 +8,7 @@ function Tasks({ refresh }) {
   const [category, setCategory] = useState("other");
   const [due_at, setDueAt] = useState("");
   const [editingId, setEditingId] = useState(null);
+  const [tab, setTab] = useState("Today");
 
   // load tasks when the page opens and again after the ai answers
   useEffect(() => {
@@ -70,9 +71,39 @@ function Tasks({ refresh }) {
     setDueAt("");
   }
 
+  // picks which tab a task goes in
+  function getTab(task) {
+    if (task.done) return "Completed";
+    if (!task.due_at) return "Upcoming";
+
+    const due = new Date(task.due_at);
+    const now = new Date();
+    if (due < now) return "Overdue";
+    if (due.toDateString() === now.toDateString()) return "Today";
+    return "Upcoming";
+  }
+
+  const shownTasks = tasks.filter((task) => getTab(task) === tab);
+  const completed = tasks.filter((task) => task.done).length;
+  const overdue = tasks.filter((task) => getTab(task) === "Overdue").length;
+
   return (
     <section>
       <h2>Tasks</h2>
+      <div className="cards">
+        <div className="card">
+          Total <b>{tasks.length}</b>
+        </div>
+        <div className="card">
+          Completed <b>{completed}</b>
+        </div>
+        <div className="card">
+          Pending <b>{tasks.length - completed}</b>
+        </div>
+        <div className="card">
+          Overdue <b>{overdue}</b>
+        </div>
+      </div>
       <form
         className={editingId ? "task-form editing" : "task-form"}
         onSubmit={editingId ? saveEdit : addTask}
@@ -104,6 +135,17 @@ function Tasks({ refresh }) {
         />
         <button className="main-button">{editingId ? "Save" : "Add"}</button>
       </form>
+      <div className="tabs">
+        {["Overdue", "Today", "Upcoming", "Completed"].map((name) => (
+          <button
+            key={name}
+            className={tab === name ? "tab active" : "tab"}
+            onClick={() => setTab(name)}
+          >
+            {name}
+          </button>
+        ))}
+      </div>
       <div className="row headings">
         <span></span>
         <span>Task name</span>
@@ -112,7 +154,7 @@ function Tasks({ refresh }) {
         <span>Due</span>
       </div>
       <ul className="list">
-        {tasks.map((task) => (
+        {shownTasks.map((task) => (
           <li className="row" key={task.id}>
             <input
               type="checkbox"
@@ -151,16 +193,7 @@ function Tasks({ refresh }) {
           </li>
         ))}
       </ul>
-      {tasks.length === 0 ? (
-        <p className="empty">No tasks yet. Add your first one above.</p>
-      ) : (
-        <p className="total">
-          Complete{" "}
-          <b>
-            {tasks.filter((t) => t.done).length}/{tasks.length}
-          </b>
-        </p>
-      )}
+      {shownTasks.length === 0 && <p className="empty">No tasks here.</p>}
     </section>
   );
 }
